@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCFE Level 3 Sport and Physical Activity — Qualification Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap');
+:root{--bg:#f7f6f3;--surface:#ffffff;--surface-2:#f0efe9;--border:#e2e0d8;--border-strong:#c8c6bc;--text:#1a1a18;--text-2:#52514d;--text-3:#8a8880;--accent:#1a5c9e;--accent-bg:#e8f1fa;--accent-border:#a8c8ed;--green:#2d7a3e;--green-bg:#eaf4ec;--green-border:#9fd0a8;--amber:#7a4e0d;--amber-bg:#fdf3e3;--amber-border:#f0c070;--purple:#4a3a9e;--purple-bg:#f0eefa;--purple-border:#b8aeed;--teal:#0e6b5a;--teal-bg:#e4f5f0;--teal-border:#8dd4c4;--coral:#8a2e1e;--coral-bg:#faecea;--coral-border:#e8a090;--radius:8px;--radius-lg:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh}
+.shell{display:flex;min-height:100vh}
+nav{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.nav-brand{padding:0 1.25rem 1.25rem;border-bottom:1px solid var(--border);margin-bottom:0.75rem}
+.nav-brand-sub{font-size:10px;font-weight:600;letter-spacing:0.08em;color:var(--text-3);text-transform:uppercase;margin-bottom:4px}
+.nav-brand-title{font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--text);line-height:1.3}
+.nav-section-label{font-size:10px;font-weight:600;letter-spacing:0.08em;color:var(--text-3);text-transform:uppercase;padding:0.75rem 1.25rem 0.25rem}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 1.25rem;cursor:pointer;font-size:13px;color:var(--text-2);border-left:3px solid transparent;transition:all 0.12s}
+.nav-item:hover{background:var(--bg);color:var(--text)}
+.nav-item.active{background:var(--accent-bg);color:var(--accent);border-left-color:var(--accent);font-weight:500}
+.nav-footer{margin-top:auto;padding:1rem 1.25rem 0;border-top:1px solid var(--border)}
+.nav-footer-text{font-size:11px;color:var(--text-3);line-height:1.5}
+main{flex:1;overflow-x:hidden}
+.page{display:none;padding:2rem 2.5rem;max-width:1100px}
+.page.active{display:block}
+.page-header{margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.page-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
+.page-title{font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;color:var(--text);line-height:1.2}
+.page-subtitle{font-size:14px;color:var(--text-2);margin-top:6px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+.card-sm{padding:1rem}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:500}
+.b-ALL{background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal-border)}
+.b-SES{background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-border)}
+.b-OUT{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.b-WIS{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border)}
+.b-COA{background:var(--coral-bg);color:var(--coral);border:1px solid var(--coral-border)}
+.b-mand{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.b-opt{background:var(--surface-2);color:var(--text-3);border:1px solid var(--border)}
+.b-prac{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.qual-name{font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:700;margin-bottom:8px}
+.qual-code{font-size:11px;color:var(--text-3);font-family:monospace;margin-bottom:10px}
+.qual-meta-row{display:flex;justify-content:space-between;font-size:12px;padding:2px 0}
+.qual-meta-label{color:var(--text-3)}
+.qual-meta-val{font-weight:500}
+.pathway-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1.5rem}
+.pathway-card{border-radius:var(--radius-lg);border:1px solid;padding:1rem}
+.structure-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.structure-row:last-child{border-bottom:none}
+.structure-qual{font-size:13px;font-weight:500;flex:1}
+.structure-detail{font-size:12px;color:var(--text-2)}
+.section-label{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-3);margin:1.5rem 0 0.75rem}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem;align-items:center}
+.filter-btn{padding:5px 13px;border-radius:var(--radius);border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;font-size:12px;color:var(--text-2);font-family:inherit;transition:all 0.12s}
+.filter-btn:hover{background:var(--bg)}
+.filter-btn.on{background:var(--accent-bg);color:var(--accent);border-color:var(--accent-border);font-weight:500}
+.search-box{flex:1;min-width:180px;padding:6px 12px;border:1px solid var(--border-strong);border-radius:var(--radius);font-family:inherit;font-size:13px;background:var(--surface);color:var(--text)}
+.search-box:focus{outline:none;border-color:var(--accent)}
+.stat-strip{display:flex;gap:16px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:1rem;align-items:center;flex-wrap:wrap}
+.stat-n{font-family:'Inter Tight',sans-serif;font-size:20px;font-weight:700}
+.stat-l{font-size:11px;color:var(--text-3)}
+.tbl-wrap{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{background:var(--surface-2);padding:9px 12px;text-align:left;font-size:11px;font-weight:600;color:var(--text-3);letter-spacing:0.05em;text-transform:uppercase;border-bottom:1px solid var(--border);position:sticky;top:0}
+th:nth-child(1){width:26%}th:nth-child(2){width:16%}th:nth-child(3){width:6%}th:nth-child(4){width:11%}th:nth-child(5){width:41%}
+td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg)}
+.unit-name{font-weight:500;font-size:13px}
+.unit-code{font-size:10px;color:var(--text-3);font-family:monospace;margin-top:2px}
+.prac-tag{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:2px 6px;border-radius:4px;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border);margin-top:3px;font-weight:500}
+.lo-num{font-family:'Inter Tight',sans-serif;font-size:19px;font-weight:700}
+.lo-sub{font-size:10px;color:var(--text-3)}
+.notes-cell{font-size:12px;color:var(--text-2);line-height:1.5}
+.no-results{padding:2.5rem;text-align:center;color:var(--text-3)}
+.leg-strip{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--text-2);align-items:center}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-dot{width:9px;height:9px;border-radius:50%}
+.model-toggle{display:flex;gap:0;margin-bottom:1.5rem;border:1px solid var(--border-strong);border-radius:var(--radius);overflow:hidden;width:fit-content}
+.model-btn{padding:7px 18px;background:var(--surface);cursor:pointer;font-size:12px;color:var(--text-2);font-family:inherit;font-weight:500;border:none;border-right:1px solid var(--border-strong)}
+.model-btn:last-child{border-right:none}
+.model-btn:hover{background:var(--bg)}
+.model-btn.mon{background:var(--text);color:var(--surface);font-weight:600}
+.model-view{display:none}.model-view.mon{display:block}
+.model-explain{font-size:12px;color:var(--text-2);padding:9px 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1.25rem;line-height:1.6}
+.path-tabs{display:flex;gap:8px;margin-bottom:1.5rem}
+.path-tab{padding:8px 18px;border-radius:var(--radius);border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;font-size:13px;color:var(--text-2);font-family:inherit;font-weight:500}
+.path-tab:hover{background:var(--bg)}
+.path-tab.ses-on{background:var(--accent-bg);color:var(--accent);border-color:var(--accent-border)}
+.path-tab.coa-on{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border)}
+.year-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.25rem}
+.yr-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+.yr-head{font-size:11px;font-weight:600;color:var(--text-3);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px}
+.yr-sub{font-size:12px;color:var(--text-3);margin-bottom:1rem}
+
+.pv{display:none}.pv.on{display:block}
+.y1-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1.5rem}
+.y1-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.y1-label{font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:700}
+.y1-sub{font-size:12px;color:var(--text-2);margin-bottom:1rem}
+.y1-units{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.y1-unit{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius)}
+.y1-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.y1-name{font-size:12px;font-weight:500;line-height:1.35}
+.y1-tags{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}
+.y1-note{font-size:11px;color:var(--text-3);margin-top:1rem;font-style:italic;line-height:1.5;padding-top:0.75rem;border-top:1px solid var(--border)}
+.div-row{display:flex;align-items:center;gap:12px;margin:1.5rem 0 1rem}
+.div-line{flex:1;height:1px;background:var(--border-strong)}
+.div-label{font-size:11px;font-weight:600;color:var(--text-3);white-space:nowrap;letter-spacing:0.06em;text-transform:uppercase}
+.strand-tabs{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap}
+.stab{padding:6px 16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:12px;color:var(--text-2);font-family:inherit;transition:all 0.12s}
+.stab:hover{background:var(--bg)}
+.sv{display:none}.sv.on{display:block}
+.strand-desc{font-size:13px;color:var(--text-2);margin-bottom:1rem;padding:10px 14px;background:var(--bg);border-radius:var(--radius);border-left:3px solid var(--border-strong);line-height:1.6}
+.y2-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+.y2-head{font-size:11px;font-weight:600;color:var(--text-3);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px}
+.y2-sub{font-size:12px;color:var(--text-3);margin-bottom:1rem}
+.y2-row{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)}
+.y2-row:last-child{border-bottom:none}
+.y2-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.y2-name{font-size:13px;font-weight:500;line-height:1.35}
+.y2-tags{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}
+.y2-note{font-size:11px;color:var(--text-3);margin-top:0.75rem;font-style:italic;line-height:1.5;padding-top:0.75rem;border-top:1px solid var(--border)}
+.d-mand{background:#2d7a3e}.d-sci{background:#1a5c9e}.d-perf{background:#4a3a9e}.d-fit{background:#0e6b5a}.d-gen{background:#7a7870}.d-coa{background:#7a4e0d}.d-comm{background:#7a2e1e}.d-lead{background:#6b3070}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav>
+  <div class="nav-brand">
+    <div class="nav-brand-sub">Kendal College</div>
+    <div class="nav-brand-title">NCFE Level 3<br>Sport &amp; Physical Activity</div>
+  </div>
+  <div class="nav-section-label">Reference</div>
+  <div class="nav-item active" onclick="show('overview')">&#9776;&nbsp; Qualification overview</div>
+  <div class="nav-item" onclick="show('units')">&#9783;&nbsp; Unit reference</div>
+  <div class="nav-section-label">Planning</div>
+  <div class="nav-item" onclick="show('planner')">&#9654;&nbsp; Strand planner</div>
+  <div class="nav-footer">
+    <div class="nav-footer-text">Spec v8.6 &bull; Dec 2023<br>QN: 601/8877/7 &ndash; 601/8883/2</div>
+  </div>
+</nav>
+<main>
+
+<!-- PAGE 1: OVERVIEW -->
+<div class="page active" id="page-overview">
+  <div class="page-header">
+    <div class="page-eyebrow">Qualification overview</div>
+    <div class="page-title">NCFE Level 3 Sport and Physical Activity</div>
+    <div class="page-subtitle">Five qualification sizes across four pathways. All internally assessed and externally quality assured via portfolio of evidence.</div>
+  </div>
+  <div class="section-label">Qualification sizes</div>
+  <div class="grid-5">
+    <div class="card card-sm"><div class="qual-name">Introductory Certificate</div><div class="qual-code">601/8877/7</div><div class="qual-meta-row"><span class="qual-meta-label">TQT</span><span class="qual-meta-val">210 hrs</span></div><div class="qual-meta-row"><span class="qual-meta-label">GLH</span><span class="qual-meta-val">180 hrs</span></div><div class="qual-meta-row"><span class="qual-meta-label">Units</span><span class="qual-meta-val">3 mandatory</span></div><div class="qual-meta-row"><span class="qual-meta-label">Duration</span><span class="qual-meta-val">Short course</span></div></div>
+    <div class="card card-sm"><div class="qual-name">Certificate</div><div class="qual-code">601/8878/9</div><div class="qual-meta-row"><span class="qual-meta-label">TQT</span><span class="qual-meta-val">420 hrs</span></div><div class="qual-meta-row"><span class="qual-meta-label">GLH</span><span class="qual-meta-val">360 hrs</span></div><div class="qual-meta-row"><span class="qual-meta-label">Units</span><span class="qual-meta-val">3 mand + 3 opt</span></div><div class="qual-meta-row"><span class="qual-meta-label">Duration</span><span class="qual-meta-val">~1 year pt</span></div></div>
+    <div class="card card-sm" style="border-left:3px solid var(--accent)"><div class="qual-name">Diploma (540)</div><div class="qual-code">601/8881/9</div><div class="qual-meta-row"><span class="qual-meta-label">TQT</span><span class="qual-meta-val">630 hrs</span></div><div class="qual-meta-row"><span class="qual-meta-label">GLH</span><span class="qual-meta-val">540 hrs</span></div><div class="qual-meta-row"><span class="qual-meta-label">Units</span><span class="qual-meta-val">3 mand + 6 opt</span></div><div class="qual-meta-row"><span class="qual-meta-label">Duration</span><span class="qual-meta-val">1 year ft</span></div></div>
+    <div class="card card-sm" style="border-left:3px solid var(--accent)"><div class="qual-name">Diploma (720)</div><div class="qual-code">601/8882/0</div><div class="qual-meta-row"><span class="qual-meta-label">TQT</span><span class="qual-meta-val">840 hrs</span></div><div class="qual-meta-row"><span class="qual-meta-label">GLH</span><span class="qual-meta-val">720 hrs</span></div><div class="qual-meta-row"><span class="qual-meta-label">Units</span><span class="qual-meta-val">3 mand + 9 opt</span></div><div class="qual-meta-row"><span class="qual-meta-label">Duration</span><span class="qual-meta-val">2 year pt</span></div></div>
+    <div class="card card-sm" style="border-left:3px solid var(--green)"><div class="qual-name">Extended Diploma</div><div class="qual-code">601/8883/2</div><div class="qual-meta-row"><span class="qual-meta-label">TQT</span><span class="qual-meta-val">1260 hrs</span></div><div class="qual-meta-row"><span class="qual-meta-label">GLH</span><span class="qual-meta-val">1080 hrs</span></div><div class="qual-meta-row"><span class="qual-meta-label">Units</span><span class="qual-meta-val">3 mand + 15 opt</span></div><div class="qual-meta-row"><span class="qual-meta-label">Duration</span><span class="qual-meta-val">2 year ft</span></div></div>
+  </div>
+  <div class="section-label" style="margin-top:2rem">Unit structure — how mandatory and optional units work</div>
+  <div class="card" style="margin-bottom:1.5rem">
+    <div class="structure-row"><span class="badge b-mand">Qual. mandatory</span><div class="structure-qual">Exercise, health and lifestyle (J/508/4583)</div><div class="structure-detail">ALL learners, ALL pathways &bull; 4 LOs &bull; 60 GLH</div></div>
+    <div class="structure-row"><span class="badge b-mand">Qual. mandatory</span><div class="structure-qual">Preparing for a career in sport and physical activity (D/508/4637)</div><div class="structure-detail">ALL learners, ALL pathways &bull; 4 LOs &bull; 60 GLH</div></div>
+    <div class="structure-row"><span class="badge b-SES">Pathway mandatory</span><div class="structure-qual">One pathway-specific unit — determined by chosen pathway</div><div class="structure-detail">See pathways below</div></div>
+    <div class="structure-row"><span class="badge b-opt">Optional</span><div class="structure-qual">Remaining units selected from pathway optional pool</div><div class="structure-detail">Number depends on qual size &bull; All graded</div></div>
+  </div>
+  <div class="section-label">The four pathways</div>
+  <div class="pathway-grid">
+    <div class="pathway-card" style="background:var(--accent-bg);border-color:var(--accent-border)">
+      <div style="font-size:10px;font-weight:600;letter-spacing:0.06em;color:var(--accent);margin-bottom:4px">SES — Sport and Exercise Science</div>
+      <div style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:6px">Pathway mandatory unit</div>
+      <div style="font-size:12px;color:var(--accent)">&#10003; Principles of anatomy and physiology (L/508/4584) &bull; 5 LOs</div>
+      <div style="margin-top:8px;font-size:11px;color:var(--accent);opacity:0.8">27 optional units &bull; SES-exclusive: Biomechanics, Applied exercise physiology, Lab methods, Research project, Applied sports psychology</div>
+    </div>
+    <div class="pathway-card" style="background:var(--amber-bg);border-color:var(--amber-border)">
+      <div style="font-size:10px;font-weight:600;letter-spacing:0.06em;color:var(--amber);margin-bottom:4px">OUT — Outdoors</div>
+      <div style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--amber);margin-bottom:6px">Pathway mandatory unit</div>
+      <div style="font-size:12px;color:var(--amber)">&#10003; Principles and practices in outdoor adventure (R/508/4585) &bull; 4 LOs</div>
+      <div style="margin-top:8px;font-size:11px;color:var(--amber);opacity:0.8">26 optional units &bull; OUT-exclusive: Land/water skills, Expeditions, Leading land/water activities, Environmental education</div>
+    </div>
+    <div class="pathway-card" style="background:var(--purple-bg);border-color:var(--purple-border)">
+      <div style="font-size:10px;font-weight:600;letter-spacing:0.06em;color:var(--purple);margin-bottom:4px">WIS — Working in Sport and Leisure</div>
+      <div style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--purple);margin-bottom:6px">Pathway mandatory unit</div>
+      <div style="font-size:12px;color:var(--purple)">&#10003; Work experience in sport (Y/508/4586) &bull; 4 LOs</div>
+      <div style="margin-top:8px;font-size:11px;color:var(--purple);opacity:0.8">28 optional units &bull; Requires placement/work experience &bull; WIS-exclusive: Customer service, Supporting active lifestyles, Encouraging active lifestyles</div>
+    </div>
+    <div class="pathway-card" style="background:var(--coral-bg);border-color:var(--coral-border)">
+      <div style="font-size:10px;font-weight:600;letter-spacing:0.06em;color:var(--coral);margin-bottom:4px">COA — Sports Coaching</div>
+      <div style="font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--coral);margin-bottom:6px">Pathway mandatory unit</div>
+      <div style="font-size:12px;color:var(--coral)">&#10003; Sports coaching (D/508/4122) &bull; 4 LOs</div>
+      <div style="margin-top:8px;font-size:11px;color:var(--coral);opacity:0.8">26 optional units &bull; COA-exclusive: Coaching special populations</div>
+    </div>
+  </div>
+  <div class="section-label" style="margin-top:2rem">Extended Diploma model — Kendal College</div>
+  <div class="card">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:0.75rem">Year 1 — 9 units (same for all strands)</div>
+        <div class="structure-row"><span class="badge b-mand" style="white-space:nowrap">Mandatory &times;3</span><div class="structure-detail">2 qual. mandatory + 1 pathway mandatory</div></div>
+        <div class="structure-row"><span class="badge b-opt" style="white-space:nowrap">Optional &times;6</span><div class="structure-detail">Broad taster shared across all strands within the pathway</div></div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:0.75rem">Year 2 — 9 units (strand-specific)</div>
+        <div class="structure-row"><span class="badge b-SES" style="white-space:nowrap">Optional &times;9</span><div class="structure-detail">Chosen strand units — students specialise based on Year 1 experience</div></div>
+        <div style="font-size:11px;color:var(--text-3);margin-top:8px;font-style:italic">Students choose their strand at the end of Year 1. See the Strand Planner section for full unit breakdowns.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: UNIT REFERENCE -->
+<div class="page" id="page-units">
+  <div class="page-header">
+    <div class="page-eyebrow">Unit reference</div>
+    <div class="page-title">All 42 units</div>
+    <div class="page-subtitle">Filter by pathway, mandatory status, or practical element. Search by unit name, code, or notes.</div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn on" data-f="all" onclick="filterUnits('all')">All units</button>
+    <button class="filter-btn" data-f="mandatory" onclick="filterUnits('mandatory')">Mandatory only</button>
+    <button class="filter-btn" data-f="practical" onclick="filterUnits('practical')">Has practical</button>
+    <button class="filter-btn" data-f="SES" onclick="filterUnits('SES')">SES</button>
+    <button class="filter-btn" data-f="OUT" onclick="filterUnits('OUT')">Outdoors</button>
+    <button class="filter-btn" data-f="WIS" onclick="filterUnits('WIS')">WIS</button>
+    <button class="filter-btn" data-f="COA" onclick="filterUnits('COA')">Sports Coaching</button>
+    <input class="search-box" type="search" placeholder="Search units..." oninput="searchUnits(this.value)">
+  </div>
+  <div class="stat-strip">
+    <div class="stat-item"><div class="stat-n" id="s-shown">42</div><div class="stat-l">Showing</div></div>
+    <div class="stat-item"><div class="stat-n">42</div><div class="stat-l">Total</div></div>
+    <div class="stat-item"><div class="stat-n">5</div><div class="stat-l">Mandatory</div></div>
+    <div class="stat-item"><div class="stat-n">14</div><div class="stat-l">Practical</div></div>
+    <div style="flex:1"></div>
+    <div class="leg-strip">
+      <div class="leg-item"><span class="leg-dot" style="background:#1a5c9e"></span>SES</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#7a4e0d"></span>Outdoors</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#4a3a9e"></span>WIS</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#8a2e1e"></span>COA</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#0e6b5a"></span>All pathways</div>
+    </div>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Unit</th><th>Pathway(s)</th><th>LOs</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody id="unit-tbody"></tbody>
+    </table>
+    <div class="no-results" id="no-results" style="display:none">No units match.</div>
+  </div>
+</div>
+
+<!-- PAGE 3: STRAND PLANNER -->
+<div class="page" id="page-planner">
+  <div class="page-header">
+    <div class="page-eyebrow">Strand planner</div>
+    <div class="page-title">Year-by-year unit plans</div>
+    <div class="page-subtitle">Two planning models for the Extended Diploma (3 mandatory + 15 optional). Switch between them to compare approaches. Both cover SES and Sports Coaching.</div>
+  </div>
+
+  <div class="model-toggle">
+    <button class="model-btn mon" onclick="switchModel('taster')">Model A &mdash; shared taster Year 1</button>
+    <button class="model-btn" onclick="switchModel('full')">Model B &mdash; strand from Year 1</button>
+  </div>
+
+  <!-- MODEL A: TASTER YEAR 1 THEN SPECIALISE -->
+  <div class="model-view mon" id="model-taster">
+    <div class="model-explain">All students in a pathway follow the <b>same Year 1</b> to experience a broad mix before committing. At the end of Year 1 they choose a strand and specialise fully in Year 2. Recommended for groups where students arrive undecided about their direction.</div>
+    <div class="path-tabs">
+      <button class="path-tab ses-on" onclick="switchPath('taster','ses')">Sport and Exercise Science</button>
+      <button class="path-tab" onclick="switchPath('taster','coa')">Sports Coaching</button>
+    </div>
+
+    <!-- TASTER SES -->
+    <div class="pv on" id="taster-pv-ses">
+      <div class="y1-block">
+        <div class="y1-header"><span class="badge b-SES">Year 1 &mdash; all SES students</span><span class="y1-label">The sport science taster</span></div>
+        <div class="y1-sub">3 mandatory + 6 optional = 9 units. Identical for all students regardless of Year 2 strand.</div>
+        <div class="y1-units">
+          <div class="y1-unit"><span class="y1-dot d-mand"></span><div><div class="y1-name">Exercise, health and lifestyle</div><div class="y1-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-mand"></span><div><div class="y1-name">Preparing for a career in sport</div><div class="y1-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-mand"></span><div><div class="y1-name">Principles of anatomy and physiology</div><div class="y1-tags"><span class="badge b-mand" style="font-size:10px">Pathway mandatory</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-sci"></span><div><div class="y1-name">The physiology of fitness</div><div class="y1-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-sci"></span><div><div class="y1-name">Sports nutrition</div><div class="y1-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-sci"></span><div><div class="y1-name">Psychology for sports performance</div><div class="y1-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-perf"></span><div><div class="y1-name">Practical team sports</div><div class="y1-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-gen"></span><div><div class="y1-name">Current issues in sport</div><div class="y1-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-gen"></span><div><div class="y1-name">Assessing risk in sport</div><div class="y1-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+        </div>
+        <div class="y1-note">A&P + Physiology of Fitness build the biological foundation every strand needs. Nutrition and Psychology give breadth across the science spectrum. Practical Team Sports gives everyone a hands-on sport experience. Current Issues and Assessing Risk are contextual and professional — relevant to every career direction. Students choose their Year 2 strand at the end of Year 1.</div>
+      </div>
+      <div class="div-row"><div class="div-line"></div><div class="div-label">Year 2 &mdash; choose a strand</div><div class="div-line"></div></div>
+      <div class="strand-tabs">
+        <button class="stab" id="tses-sci-t" onclick="switchStrand('tses','sci')" style="background:var(--accent-bg);color:var(--accent);border-color:var(--accent-border);font-weight:500">Sport science</button>
+        <button class="stab" id="tses-perf-t" onclick="switchStrand('tses','perf')">Performance and coaching</button>
+        <button class="stab" id="tses-fit-t" onclick="switchStrand('tses','fit')">Fitness and health industry</button>
+      </div>
+      <div class="sv on" id="tses-sci">
+        <div class="strand-desc">For students heading towards sport science degrees. Year 2 goes deep into applied science, lab work, biomechanics, and independent research. All three SES-exclusive science units land here. The most academic SES strand.</div>
+        <div class="y2-col"><div class="y2-head">Year 2 &mdash; sport science</div><div class="y2-sub">9 optional units chosen at the start of Year 2</div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Applied exercise physiology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Biomechanics</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Laboratory and field based experiment methods</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Fitness testing for sport and exercise</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Applied sports psychology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Research project in sport and exercise sciences</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports injuries</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Applied strength and conditioning</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">The athlete's lifestyle</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+          <div class="y2-note">Research project caps the year as an extended independent piece mirroring HE expectations. S&C and Athlete's Lifestyle prevent it from being purely theoretical.</div>
+        </div>
+      </div>
+      <div class="sv" id="tses-perf">
+        <div class="strand-desc">For students interested in performance sport and coaching athletes. Significant practical content — the most practical-heavy SES strand. Good progression to coaching qualifications and sport science degrees with a performance angle.</div>
+        <div class="y2-col"><div class="y2-head">Year 2 &mdash; performance and coaching</div><div class="y2-sub">9 optional units chosen at the start of Year 2</div>
+          <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Analysis of sports performance</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Technical and tactical skills in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Practical individual sports</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Applied strength and conditioning</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">The athlete's lifestyle</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Applied sports psychology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports injuries</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Sports coaching</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Leadership in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-note">Seven of nine units have practical evidence requirements. Applied psychology builds on Year 1 foundations — students now apply it to athlete preparation.</div>
+        </div>
+      </div>
+      <div class="sv" id="tses-fit">
+        <div class="strand-desc">For students aiming at personal training, gym instruction, and health promotion. Year 2 is almost entirely applied and client-facing. Strong alignment with Level 3 PT qualifications.</div>
+        <div class="y2-col"><div class="y2-head">Year 2 &mdash; fitness and health industry</div><div class="y2-sub">9 optional units chosen at the start of Year 2</div>
+          <div class="y2-row"><span class="y2-dot d-fit"></span><div><div class="y2-name">Fitness training and programming</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-fit"></span><div><div class="y2-name">Fitness testing for sport and exercise</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-fit"></span><div><div class="y2-name">Instructing physical activity and exercise</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-fit"></span><div><div class="y2-name">Applied strength and conditioning</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-fit"></span><div><div class="y2-name">Sport and exercise massage</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Applied exercise physiology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports injuries</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Leadership in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Ethics and values in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+          <div class="y2-note">Five units require direct practical delivery with clients. Sport and exercise massage is the standout differentiator for this strand.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASTER COA -->
+    <div class="pv" id="taster-pv-coa">
+      <div class="y1-block">
+        <div class="y1-header"><span class="badge b-COA">Year 1 &mdash; all COA students</span><span class="y1-label">The coaching taster</span></div>
+        <div class="y1-sub">3 mandatory + 6 optional = 9 units. Same for every student regardless of Year 2 strand.</div>
+        <div class="y1-units">
+          <div class="y1-unit"><span class="y1-dot d-mand"></span><div><div class="y1-name">Exercise, health and lifestyle</div><div class="y1-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-mand"></span><div><div class="y1-name">Preparing for a career in sport</div><div class="y1-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-mand"></span><div><div class="y1-name">Sports coaching</div><div class="y1-tags"><span class="badge b-mand" style="font-size:10px">Pathway mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-coa"></span><div><div class="y1-name">Practical team sports</div><div class="y1-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-sci"></span><div><div class="y1-name">Principles of anatomy and physiology</div><div class="y1-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-sci"></span><div><div class="y1-name">Psychology for sports performance</div><div class="y1-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-gen"></span><div><div class="y1-name">Leadership in sport</div><div class="y1-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-gen"></span><div><div class="y1-name">Current issues in sport</div><div class="y1-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+          <div class="y1-unit"><span class="y1-dot d-gen"></span><div><div class="y1-name">Assessing risk in sport</div><div class="y1-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+        </div>
+        <div class="y1-note">Sports Coaching + Practical Team Sports + Leadership in Sport give every student hands-on coaching and leading from day one. A&P is optional in COA but included here as it underpins Year 2 science units across all three strands. Students choose their strand at the end of Year 1.</div>
+      </div>
+      <div class="div-row"><div class="div-line"></div><div class="div-label">Year 2 &mdash; choose a strand</div><div class="div-line"></div></div>
+      <div class="strand-tabs">
+        <button class="stab" id="tcoa-elite-t" onclick="switchStrand('tcoa','elite')" style="background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border);font-weight:500">Elite and performance coaching</button>
+        <button class="stab" id="tcoa-comm-t" onclick="switchStrand('tcoa','comm')">Community and development coaching</button>
+        <button class="stab" id="tcoa-lead-t" onclick="switchStrand('tcoa','lead')">Sport leadership and management</button>
+      </div>
+      <div class="sv on" id="tcoa-elite">
+        <div class="strand-desc">For students aiming to coach at club or performance level. Year 2 doubles down on performance analysis, applied science, S&C, and specialist coaching. Builds toward coaching qualifications and performance support roles.</div>
+        <div class="y2-col"><div class="y2-head">Year 2 &mdash; elite and performance coaching</div><div class="y2-sub">9 optional units chosen at the start of Year 2</div>
+          <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Technical and tactical skills in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Analysis of sports performance</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Practical individual sports</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Coaching special populations</div><div class="y2-tags"><span class="badge b-COA" style="font-size:10px">COA only</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Applied strength and conditioning</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Applied sports psychology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports nutrition</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports injuries</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Fitness testing for sport and exercise</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-note">Five practical units. Coaching special populations is COA-exclusive and highly valued by employers. Applied sports psychology builds directly on Year 1 psychology foundations.</div>
+        </div>
+      </div>
+      <div class="sv" id="tcoa-comm">
+        <div class="strand-desc">For students aiming at grassroots coaching, NGB roles, and community-facing careers. More people-and-context focused — less S&C, more development, delivery, and inclusion.</div>
+        <div class="y2-col"><div class="y2-head">Year 2 &mdash; community and development coaching</div><div class="y2-sub">9 optional units chosen at the start of Year 2</div>
+          <div class="y2-row"><span class="y2-dot d-comm"></span><div><div class="y2-name">Sport development</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-comm"></span><div><div class="y2-name">Coaching special populations</div><div class="y2-tags"><span class="badge b-COA" style="font-size:10px">COA only</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-comm"></span><div><div class="y2-name">Instructing physical activity and exercise</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-comm"></span><div><div class="y2-name">Organising sports events</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Technical and tactical skills in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Analysis of sports performance</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports nutrition</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports injuries</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Ethics and values in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+          <div class="y2-note">Sport development is the anchor unit for this strand. Ethics is essential here — community coaches routinely work with vulnerable groups.</div>
+        </div>
+      </div>
+      <div class="sv" id="tcoa-lead">
+        <div class="strand-desc">For students interested in managing and running sport organisations alongside coaching. Year 2 pivots toward sport business, management, and enterprise — the most office-facing COA strand.</div>
+        <div class="y2-col"><div class="y2-head">Year 2 &mdash; sport leadership and management</div><div class="y2-sub">9 optional units chosen at the start of Year 2</div>
+          <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Performance management in sport businesses</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">Management</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Marketing skills for sport and physical activity</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">Management</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Innovation and enterprise</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">Management</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Business in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">Management</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Sport development</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Work experience in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">COA optional</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Technical and tactical skills in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Organising sports events</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+          <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Personal and professional development</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+          <div class="y2-note">Four management units form a sport business suite. Work experience is optional in COA and a natural anchor for this strand. PPD rounds out the year as a reflective professional unit.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODEL B: FULL STRAND FROM YEAR 1 -->
+  <div class="model-view" id="model-full">
+    <div class="model-explain">Students choose their strand <b>at enrolment</b> and follow it across both years. Year 1 is strand-specific from the start — some units are shared across strands, but two or three differ based on direction. Good for students who arrive with a clear idea of what they want to do.</div>
+    <div class="path-tabs">
+      <button class="path-tab ses-on" onclick="switchPath('full','ses')">Sport and Exercise Science</button>
+      <button class="path-tab" onclick="switchPath('full','coa')">Sports Coaching</button>
+    </div>
+
+    <!-- FULL SES -->
+    <div class="pv on" id="full-pv-ses">
+      <div class="strand-tabs">
+        <button class="stab" id="fses-sci-t" onclick="switchStrand('fses','sci')" style="background:var(--accent-bg);color:var(--accent);border-color:var(--accent-border);font-weight:500">Sport science</button>
+        <button class="stab" id="fses-perf-t" onclick="switchStrand('fses','perf')">Performance and coaching</button>
+        <button class="stab" id="fses-fit-t" onclick="switchStrand('fses','fit')">Fitness and health industry</button>
+      </div>
+
+      <div class="sv on" id="fses-sci">
+        <div class="strand-desc">Sport science strand from enrolment. Year 1 builds biology and psychological foundations; Year 2 focuses entirely on the SES-exclusive applied science units. Strongest uni-progression route.</div>
+        <div class="year-grid">
+          <div class="yr-col">
+            <div class="yr-head">Year 1</div><div class="yr-sub">3 mandatory + 6 optional = 9 units</div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Exercise, health and lifestyle</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Preparing for a career in sport</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Principles of anatomy and physiology</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Pathway mandatory</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">The physiology of fitness</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports nutrition</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports injuries</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Psychology for sports performance</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Practical team sports</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Current issues in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-note">A&P + Physiology of Fitness together build a full biological foundation. Nutrition, injuries, and psychology add science breadth. Practical team sports and current issues provide variety and contextual grounding.</div>
+          </div>
+          <div class="yr-col">
+            <div class="yr-head">Year 2 &mdash; sport science specialism</div><div class="yr-sub">9 optional units</div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Applied exercise physiology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Biomechanics</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Laboratory and field based experiment methods</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Fitness testing for sport and exercise</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Applied sports psychology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Research project in sport and exercise sciences</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Applied strength and conditioning</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">The athlete's lifestyle</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Assessing risk in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-note">All three SES-exclusive science units land here — they require the Year 1 A&P and physiology foundations. Research project caps the year as the extended independent piece mirroring HE expectations.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sv" id="fses-perf">
+        <div class="strand-desc">Performance and coaching strand from enrolment. Both years carry practical sports content, building from broad sport experience in Year 1 to applied performance analysis and coaching skills in Year 2.</div>
+        <div class="year-grid">
+          <div class="yr-col">
+            <div class="yr-head">Year 1</div><div class="yr-sub">3 mandatory + 6 optional = 9 units</div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Exercise, health and lifestyle</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Preparing for a career in sport</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Principles of anatomy and physiology</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Pathway mandatory</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">The physiology of fitness</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Psychology for sports performance</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports nutrition</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Practical team sports</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Practical individual sports</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Current issues in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-note">Both practical sports units feature in Year 1 — performance students benefit from experiencing both formats early. Science foundations support the performance focus without going full lab-science.</div>
+          </div>
+          <div class="yr-col">
+            <div class="yr-head">Year 2 &mdash; performance and coaching specialism</div><div class="yr-sub">9 optional units</div>
+            <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Analysis of sports performance</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Technical and tactical skills in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Applied strength and conditioning</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">The athlete's lifestyle</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Applied sports psychology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports injuries</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Fitness testing for sport and exercise</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Sports coaching</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Leadership in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-note">Applied psychology builds on Year 1 foundations — students now apply it to athletes rather than just understanding it. Sports coaching and leadership give strong crossover appeal for students also considering the COA pathway.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sv" id="fses-fit">
+        <div class="strand-desc">Fitness and health industry strand from enrolment. Fitness training and programming features in Year 1 — students start building programme design skills early. Year 2 is almost entirely client-facing and practical.</div>
+        <div class="year-grid">
+          <div class="yr-col">
+            <div class="yr-head">Year 1</div><div class="yr-sub">3 mandatory + 6 optional = 9 units</div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Exercise, health and lifestyle</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Preparing for a career in sport</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Principles of anatomy and physiology</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Pathway mandatory</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">The physiology of fitness</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports nutrition</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports injuries</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-fit"></span><div><div class="y2-name">Fitness training and programming</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-perf"></span><div><div class="y2-name">Practical team sports</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Assessing risk in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-note">Fitness training and programming features in Year 1 — students start building programme design skills early. Risk assessment is essential for anyone working in a fitness setting. Science units give the knowledge base for Year 2 practical application.</div>
+          </div>
+          <div class="yr-col">
+            <div class="yr-head">Year 2 &mdash; fitness and health industry specialism</div><div class="yr-sub">9 optional units</div>
+            <div class="y2-row"><span class="y2-dot d-fit"></span><div><div class="y2-name">Fitness testing for sport and exercise</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-fit"></span><div><div class="y2-name">Instructing physical activity and exercise</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-fit"></span><div><div class="y2-name">Applied strength and conditioning</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-fit"></span><div><div class="y2-name">Sport and exercise massage</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Applied exercise physiology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">SES only</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Psychology for sports performance</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Leadership in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Current issues in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Ethics and values in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-note">A very practical Year 2 — four units with direct fitness industry application. Applied exercise physiology and psychology add the science layer required at this level. Ethics and current issues provide professional practice context.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL COA -->
+    <div class="pv" id="full-pv-coa">
+      <div class="strand-tabs">
+        <button class="stab" id="fcoa-elite-t" onclick="switchStrand('fcoa','elite')" style="background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border);font-weight:500">Elite and performance coaching</button>
+        <button class="stab" id="fcoa-comm-t" onclick="switchStrand('fcoa','comm')">Community and development coaching</button>
+        <button class="stab" id="fcoa-lead-t" onclick="switchStrand('fcoa','lead')">Sport leadership and management</button>
+      </div>
+
+      <div class="sv on" id="fcoa-elite">
+        <div class="strand-desc">Elite coaching strand from enrolment. Year 1 front-loads practical sport experience; Year 2 goes deep into performance analysis, applied science, and specialist coaching knowledge.</div>
+        <div class="year-grid">
+          <div class="yr-col">
+            <div class="yr-head">Year 1</div><div class="yr-sub">3 mandatory + 6 optional = 9 units</div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Exercise, health and lifestyle</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Preparing for a career in sport</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Sports coaching</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Pathway mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Practical team sports</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Practical individual sports</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Technical and tactical skills in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Principles of anatomy and physiology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Psychology for sports performance</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Assessing risk in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-note">Both practical sports units and technical/tactical skills all sit in Year 1 — coaching students need hands-on sport experience from the start. A&P and psychology give the science base that underpins Year 2 applied work. Risk assessment is a professional coaching requirement.</div>
+          </div>
+          <div class="yr-col">
+            <div class="yr-head">Year 2 &mdash; elite and performance coaching</div><div class="yr-sub">9 optional units</div>
+            <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Analysis of sports performance</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Applied strength and conditioning</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">The athlete's lifestyle</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Coaching special populations</div><div class="y2-tags"><span class="badge b-COA" style="font-size:10px">COA only</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Applied sports psychology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports nutrition</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports injuries</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Fitness testing for sport and exercise</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Ethics and values in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-note">Performance analysis, S&C, and athlete lifestyle form the elite coaching core. Applied sports psychology builds directly on Year 1 psychology. Nutrition, injuries, and fitness testing are the practical science toolkit a performance coach genuinely uses.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sv" id="fcoa-comm">
+        <div class="strand-desc">Community coaching strand from enrolment. Year 1 prioritises leadership and inclusion skills over technical/tactical content; Year 2 broadens into development, event organisation, and working with diverse populations.</div>
+        <div class="year-grid">
+          <div class="yr-col">
+            <div class="yr-head">Year 1</div><div class="yr-sub">3 mandatory + 6 optional = 9 units</div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Exercise, health and lifestyle</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Preparing for a career in sport</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Sports coaching</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Pathway mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Practical team sports</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-comm"></span><div><div class="y2-name">Leadership in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-comm"></span><div><div class="y2-name">Coaching special populations</div><div class="y2-tags"><span class="badge b-COA" style="font-size:10px">COA only</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Psychology for sports performance</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Current issues in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Assessing risk in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-note">Leadership and coaching special populations feature early — community coaches need these skills from the start. Current issues and risk assessment give professional context relevant to community settings.</div>
+          </div>
+          <div class="yr-col">
+            <div class="yr-head">Year 2 &mdash; community and development coaching</div><div class="yr-sub">9 optional units</div>
+            <div class="y2-row"><span class="y2-dot d-comm"></span><div><div class="y2-name">Sport development</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-comm"></span><div><div class="y2-name">Instructing physical activity and exercise</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-comm"></span><div><div class="y2-name">Technical and tactical skills in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-comm"></span><div><div class="y2-name">Analysis of sports performance</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Principles of anatomy and physiology</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports injuries</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Sports nutrition</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Ethics and values in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Organising sports events</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-note">A&P moves to Year 2 here — community coaches benefit more from the people-facing units first. Organising events adds a tangible employability skill. Ethics is essential for coaches working with vulnerable groups.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sv" id="fcoa-lead">
+        <div class="strand-desc">Leadership and management strand from enrolment. Year 1 establishes coaching and sport business foundations together; Year 2 focuses on management, organisation, and professional development. Strong alignment with sport management degrees.</div>
+        <div class="year-grid">
+          <div class="yr-col">
+            <div class="yr-head">Year 1</div><div class="yr-sub">3 mandatory + 6 optional = 9 units</div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Exercise, health and lifestyle</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Preparing for a career in sport</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Qual. mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-mand"></span><div><div class="y2-name">Sports coaching</div><div class="y2-tags"><span class="badge b-mand" style="font-size:10px">Pathway mandatory</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Practical team sports</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-comm"></span><div><div class="y2-name">Leadership in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Organising sports events</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Business in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">Management</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Current issues in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Ethics and values in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-note">Leadership and event organisation feature early — these students are interested in running sport, not just playing it. Business in sport alongside current issues and ethics builds contextual understanding of the sector before Year 2 management units.</div>
+          </div>
+          <div class="yr-col">
+            <div class="yr-head">Year 2 &mdash; sport leadership and management</div><div class="yr-sub">9 optional units</div>
+            <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Sport development</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Performance management in sport businesses</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">Management</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Marketing skills for sport and physical activity</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">Management</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Innovation and enterprise</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">Management</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Work experience in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">COA optional</span><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-lead"></span><div><div class="y2-name">Personal and professional development</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-coa"></span><div><div class="y2-name">Technical and tactical skills in sport</div><div class="y2-tags"><span class="badge b-prac" style="font-size:10px">Practical</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-sci"></span><div><div class="y2-name">Psychology for sports performance</div><div class="y2-tags"><span class="badge b-SES" style="font-size:10px">Science</span></div></div></div>
+            <div class="y2-row"><span class="y2-dot d-gen"></span><div><div class="y2-name">Assessing risk in sport</div><div class="y2-tags"><span class="badge b-opt" style="font-size:10px">General</span></div></div></div>
+            <div class="y2-note">Performance management, marketing, innovation form a strong sport business cluster that builds on the Year 1 business and ethics grounding. Work experience in sport (optional in COA) is a natural anchor. PPD and risk assessment round out a professional skill set for management roles.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const UNITS=[
+  {name:"Exercise, health and lifestyle",code:"J/508/4583",los:4,pathways:["SES","OUT","WIS","COA"],mand:true,qualMand:true,prac:true,notes:"Qual-mandatory for ALL pathways. LO2: design and use a lifestyle questionnaire with a real individual. LO4: produce a 6-week physical activity plan. 60 GLH."},
+  {name:"Preparing for a career in sport and physical activity",code:"D/508/4637",los:4,pathways:["SES","OUT","WIS","COA"],mand:true,qualMand:true,prac:true,notes:"Qual-mandatory for ALL pathways. LO3: participate in a real or simulated interview with observation record required. LO2: skills audit and application documentation. 60 GLH."},
+  {name:"Principles of anatomy and physiology",code:"L/508/4584",los:5,pathways:["SES"],mand:true,qualMand:false,prac:false,notes:"Pathway-mandatory for SES. Optional in Outdoors and Sports Coaching. Covers skeletal, muscular, cardiovascular, respiratory and energy systems. The only unit with 5 LOs. 60 GLH."},
+  {name:"Principles and practices in outdoor adventure",code:"R/508/4585",los:4,pathways:["OUT"],mand:true,qualMand:false,prac:true,notes:"Pathway-mandatory for Outdoors only. Covers key factors in the development of outdoor adventure, environmental impacts, and planning outdoor activities. 60 GLH."},
+  {name:"Work experience in sport",code:"Y/508/4586",los:4,pathways:["WIS"],mand:true,qualMand:false,prac:true,notes:"Pathway-mandatory for WIS. Requires a placement — can be school or college-based. Also available as optional in SES, Outdoors, and Sports Coaching. 60 GLH."},
+  {name:"Sports coaching",code:"D/508/4122",los:4,pathways:["COA"],mand:true,qualMand:false,prac:true,notes:"Pathway-mandatory for Sports Coaching. Optional in all other pathways. Requires observation evidence of coaching practice. 60 GLH."},
+  {name:"Practical team sports",code:"D/508/4587",los:5,pathways:["SES","OUT","WIS","COA"],mand:false,qualMand:false,prac:true,notes:"Optional across ALL pathways. Requires demonstration of skills, techniques and tactics in 2 contrasting team sports, plus performance analysis of self and others."},
+  {name:"Practical individual sports",code:"H/508/4588",los:5,pathways:["SES","OUT","WIS","COA"],mand:false,qualMand:false,prac:true,notes:"Optional across ALL pathways. Requires demonstration of skills, techniques and tactics in 2 contrasting individual sports, plus self-analysis of performance."},
+  {name:"The physiology of fitness",code:"K/508/4589",los:4,pathways:["SES","COA"],mand:false,qualMand:false,prac:false,notes:"Optional in SES and Sports Coaching. Covers long and short-term physiological effects of exercise on body systems."},
+  {name:"Assessing risk in sport",code:"F/508/4582",los:4,pathways:["SES","OUT","WIS","COA"],mand:false,qualMand:false,prac:false,notes:"Optional across ALL pathways. Covers legal factors, risk assessment processes and duty of care in sport settings."},
+  {name:"Fitness training and programming",code:"D/508/4590",los:4,pathways:["SES","WIS","COA"],mand:false,qualMand:false,prac:true,notes:"Optional in SES, WIS, and Sports Coaching. Covers methods of fitness training and programme design for individuals."},
+  {name:"Fitness testing for sport and exercise",code:"H/508/4591",los:4,pathways:["SES","WIS","COA"],mand:false,qualMand:false,prac:true,notes:"Optional in SES, WIS, and Sports Coaching. Lab and field-based fitness testing with practical application and data interpretation."},
+  {name:"Psychology for sports performance",code:"K/508/4592",los:3,pathways:["SES","OUT","COA"],mand:false,qualMand:false,prac:false,notes:"Optional in SES, Outdoors, and Sports Coaching. Covers psychology theory and application to sporting performance. 3 LOs."},
+  {name:"Technical and tactical skills in sport",code:"M/508/4593",los:3,pathways:["SES","COA"],mand:false,qualMand:false,prac:true,notes:"Optional in SES and Sports Coaching. Requires demonstration and analysis of technical and tactical skills in specific sports. 3 LOs."},
+  {name:"The athlete's lifestyle",code:"T/508/4594",los:4,pathways:["SES","COA"],mand:false,qualMand:false,prac:false,notes:"Optional in SES and Sports Coaching. Covers lifestyle factors affecting elite athletes — media, finance, relationships, time management."},
+  {name:"Current issues in sport",code:"A/508/4595",los:4,pathways:["SES","OUT","WIS","COA"],mand:false,qualMand:false,prac:false,notes:"Optional across ALL pathways. Covers development of sport in the UK and current issues: doping, ethics, commercialisation, equality and diversity."},
+  {name:"Instructing physical activity and exercise",code:"F/508/4596",los:4,pathways:["SES","WIS","COA"],mand:false,qualMand:false,prac:true,notes:"Optional in SES, WIS, and Sports Coaching. Requires planning and instructing exercise sessions. Practical observation evidence required from Tutor."},
+  {name:"Sports injuries",code:"J/508/4597",los:4,pathways:["SES","OUT","COA"],mand:false,qualMand:false,prac:false,notes:"Optional in SES, Outdoors, and Sports Coaching. Covers causes, prevention, treatment and rehabilitation of common sports injuries."},
+  {name:"Sport development",code:"L/508/4598",los:4,pathways:["OUT","WIS","COA"],mand:false,qualMand:false,prac:false,notes:"Optional in Outdoors, WIS, and Sports Coaching. Covers principles of sport development, NGB roles, and participation pathways."},
+  {name:"Leadership in sport",code:"R/508/4599",los:4,pathways:["SES","OUT","WIS","COA"],mand:false,qualMand:false,prac:true,notes:"Optional across ALL pathways. Requires learners to plan and deliver leadership activities. Practical observation evidence required."},
+  {name:"Analysis of sports performance",code:"A/508/4600",los:4,pathways:["SES","WIS","COA"],mand:false,qualMand:false,prac:true,notes:"Optional in SES, WIS, and Sports Coaching. Video or observation-based performance analysis with action planning."},
+  {name:"Ethics and values in sport",code:"F/508/4601",los:4,pathways:["SES","OUT","WIS","COA"],mand:false,qualMand:false,prac:false,notes:"Optional across ALL pathways. Covers ethical principles in sport: fair play, doping, inclusion, integrity, and professional practice."},
+  {name:"Business in sport",code:"J/508/4602",los:4,pathways:["OUT","WIS","COA"],mand:false,qualMand:false,prac:false,notes:"Optional in Outdoors, WIS, and Sports Coaching. Covers the nature of sport and leisure businesses including marketing and financial management."},
+  {name:"Sport and exercise massage",code:"L/508/4603",los:4,pathways:["SES","OUT","WIS","COA"],mand:false,qualMand:false,prac:true,notes:"Optional across ALL pathways. Requires practical demonstration of massage techniques on a client. Observation and delivery evidence required."},
+  {name:"Organising sports events",code:"R/508/4604",los:4,pathways:["SES","OUT","WIS","COA"],mand:false,qualMand:false,prac:true,notes:"Optional across ALL pathways. Requires planning and organising a real or simulated sports event from initial proposal to delivery."},
+  {name:"Research project in sport and exercise sciences",code:"Y/508/4605",los:4,pathways:["SES"],mand:false,qualMand:false,prac:false,notes:"SES only. Independent research project — extended academic piece. Mirrors HE expectations. Best suited to the highest-ability students."},
+  {name:"Applied strength and conditioning",code:"D/508/4606",los:4,pathways:["SES","WIS","COA"],mand:false,qualMand:false,prac:true,notes:"Optional in SES, WIS, and Sports Coaching. Physiological principles applied to athlete preparation — practical programme design required."},
+  {name:"Impact and sustainability in outdoor adventure",code:"H/508/4607",los:4,pathways:["OUT"],mand:false,qualMand:false,prac:false,notes:"Outdoors only. Environmental and sustainability considerations in outdoor adventure — ecological impacts and responsible practice."},
+  {name:"Alternative pursuits for outdoor adventure",code:"K/508/4608",los:4,pathways:["OUT"],mand:false,qualMand:false,prac:true,notes:"Outdoors only. Covers alternative pursuits and participant needs — practical engagement with activities expected."},
+  {name:"Environmental education for outdoor adventure",code:"F/508/4615",los:4,pathways:["OUT"],mand:false,qualMand:false,prac:false,notes:"Outdoors only. Covers major rock types, ecology, and environmental education in the UK context."},
+  {name:"Equipment and facilities for outdoor and adventurous activities",code:"J/508/4616",los:4,pathways:["OUT"],mand:false,qualMand:false,prac:false,notes:"Outdoors only. Covers types of equipment and facilities used across outdoor and adventurous activities."},
+  {name:"Skills for land-based outdoor and adventurous activities",code:"H/508/4123",los:4,pathways:["OUT"],mand:false,qualMand:false,prac:true,notes:"Outdoors only. Practical demonstration of land-based outdoor skills required — observation evidence essential."},
+  {name:"Skills for water-based outdoor and adventurous activities",code:"K/508/4124",los:4,pathways:["OUT"],mand:false,qualMand:false,prac:true,notes:"Outdoors only. Practical demonstration of water-based outdoor skills required — observation evidence essential."},
+  {name:"Outdoor and adventurous expeditions",code:"M/508/4125",los:4,pathways:["OUT","WIS"],mand:false,qualMand:false,prac:true,notes:"Optional in Outdoors and WIS. Requires planning and participating in a real expedition."},
+  {name:"Supporting active healthy lifestyles in the local community",code:"L/508/4617",los:3,pathways:["WIS"],mand:false,qualMand:false,prac:false,notes:"WIS only. Covers government and local strategy for promoting active healthy lifestyles in communities. 3 LOs."},
+  {name:"Customer service in sport and physical activity",code:"R/508/4618",los:4,pathways:["WIS"],mand:false,qualMand:false,prac:false,notes:"WIS only. Covers customer service principles and skills in sport and leisure settings."},
+  {name:"Performance management in sport and physical activity businesses",code:"Y/508/4619",los:4,pathways:["OUT","WIS","COA"],mand:false,qualMand:false,prac:false,notes:"Optional in Outdoors, WIS, and Sports Coaching. Covers performance management within sport and physical activity businesses."},
+  {name:"Marketing skills for sport and physical activity",code:"L/508/4620",los:3,pathways:["WIS","COA"],mand:false,qualMand:false,prac:false,notes:"WIS and Sports Coaching only. Added in spec v8. Covers promotions, marketing activity, and customer segmentation. 3 LOs."},
+  {name:"Managing facilities for sport and physical activity",code:"R/508/4621",los:3,pathways:["OUT","WIS"],mand:false,qualMand:false,prac:false,notes:"Outdoors and WIS only. Covers management of sport and physical activity facilities. 3 LOs."},
+  {name:"Sports nutrition",code:"Y/508/4622",los:4,pathways:["SES","OUT","WIS","COA"],mand:false,qualMand:false,prac:false,notes:"Optional across ALL pathways. Covers nutritional requirements for sport, hydration, supplementation, and the Eat Well Guide."},
+  {name:"Personal and professional development",code:"D/508/4623",los:3,pathways:["SES","OUT","WIS","COA"],mand:false,qualMand:false,prac:false,notes:"Optional across ALL pathways. Covers personal and professional development planning and reflection. 3 LOs."},
+  {name:"Encouraging active lifestyles",code:"H/508/4624",los:4,pathways:["WIS"],mand:false,qualMand:false,prac:false,notes:"WIS only. Covers barriers to, and benefits of, physical activity — promoting participation at community level."},
+  {name:"Applied sports psychology",code:"K/508/4625",los:3,pathways:["SES"],mand:false,qualMand:false,prac:false,notes:"SES only. Extends psychology knowledge into applied performance contexts. Builds directly on Psychology for sports performance. 3 LOs."},
+  {name:"Biomechanics",code:"M/508/4626",los:3,pathways:["SES"],mand:false,qualMand:false,prac:false,notes:"SES only. Covers principles of biomechanics and application to sport — forces, levers, projectile motion, Newton's laws. 3 LOs."},
+  {name:"Applied exercise physiology",code:"T/508/4627",los:3,pathways:["SES"],mand:false,qualMand:false,prac:false,notes:"SES only. Covers factors affecting performance and exercise physiology — VO2 max, lactate threshold, training adaptations. 3 LOs."},
+  {name:"Laboratory and field based experiment methods",code:"F/508/4632",los:3,pathways:["SES"],mand:false,qualMand:false,prac:true,notes:"SES only. Practical experience in a variety of laboratory and field-based experiments — practical evidence essential. 3 LOs."},
+  {name:"Coaching special populations",code:"R/508/4635",los:4,pathways:["COA"],mand:false,qualMand:false,prac:true,notes:"COA only. Covers coaching knowledge and understanding for working with special populations including disability sport and older adults. Practical observation required."},
+  {name:"Innovation and enterprise",code:"H/508/4638",los:4,pathways:["WIS","COA"],mand:false,qualMand:false,prac:false,notes:"WIS and Sports Coaching only. Added in spec v8. Covers key concepts underpinning innovation and enterprise in sport contexts."},
+  {name:"Leading land based activities",code:"D/617/1089",los:4,pathways:["OUT"],mand:false,qualMand:false,prac:true,notes:"Outdoors only. Added in spec v5. Land leader responsibilities and leadership of outdoor land activities — practical delivery required."},
+  {name:"Leading water based activities",code:"R/617/1090",los:4,pathways:["OUT"],mand:false,qualMand:false,prac:true,notes:"Outdoors only. Added in spec v5. Water leader responsibilities and leadership of water-based activities — practical delivery required."}
+];
+
+const ALL4=["SES","OUT","WIS","COA"];
+function isAll4(u){return ALL4.every(p=>u.pathways.includes(p));}
+
+function renderBadges(u){
+  if(u.qualMand||isAll4(u)) return '<span class="badge b-ALL">All pathways</span>';
+  return u.pathways.map(p=>`<span class="badge b-${p}" style="margin:1px;display:inline-block">${p}</span>`).join('');
+}
+
+function buildTable(){
+  const tb=document.getElementById('unit-tbody');
+  tb.innerHTML=UNITS.map(u=>{
+    const mBadge=u.qualMand?'<span class="badge b-mand">Qual. mandatory</span>':u.mand?'<span class="badge b-mand">Pathway mandatory</span>':'<span class="badge b-opt">Optional</span>';
+    const prac=u.prac?'<div class="prac-tag">&#9654; Practical</div>':'';
+    return `<tr data-paths="${u.pathways.join(',')}" data-mand="${u.mand||u.qualMand}" data-prac="${u.prac}">
+      <td><div class="unit-name">${u.name}</div><div class="unit-code">${u.code}</div>${prac}</td>
+      <td>${renderBadges(u)}</td>
+      <td><div class="lo-num">${u.los}</div><div class="lo-sub">LOs</div></td>
+      <td>${mBadge}</td>
+      <td class="notes-cell">${u.notes}</td>
+    </tr>`;
+  }).join('');
+}
+
+let curFilter='all',curSearch='';
+function filterUnits(f){
+  curFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  applyFilters();
+}
+function searchUnits(v){curSearch=v.toLowerCase();applyFilters();}
+function applyFilters(){
+  const rows=document.querySelectorAll('#unit-tbody tr');
+  let shown=0;
+  UNITS.forEach((u,i)=>{
+    const row=rows[i];
+    const ms=!curSearch||u.name.toLowerCase().includes(curSearch)||u.code.toLowerCase().includes(curSearch)||u.notes.toLowerCase().includes(curSearch);
+    let mf=true;
+    if(curFilter==='mandatory') mf=u.mand||u.qualMand;
+    else if(curFilter==='practical') mf=u.prac;
+    else if(['SES','OUT','WIS','COA'].includes(curFilter)) mf=u.pathways.includes(curFilter);
+    const show=ms&&mf;
+    row.style.display=show?'':'none';
+    if(show) shown++;
+  });
+  document.getElementById('s-shown').textContent=shown;
+  document.getElementById('no-results').style.display=shown===0?'':'none';
+}
+
+function show(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelector(`[onclick="show('${page}')"]`).classList.add('active');
+}
+
+function switchModel(m){
+  document.querySelectorAll('.model-view').forEach(v=>v.classList.remove('mon'));
+  document.getElementById('model-'+m).classList.add('mon');
+  document.querySelectorAll('.model-btn').forEach(b=>b.classList.remove('mon'));
+  document.querySelector(`[onclick="switchModel('${m}')"]`).classList.add('mon');
+}
+
+function switchPath(model,p){
+  const prefix = model+'-pv-';
+  document.querySelectorAll(`#model-${model} .pv`).forEach(v=>v.classList.remove('on'));
+  document.getElementById(prefix+p).classList.add('on');
+  document.querySelectorAll(`#model-${model} .path-tab`).forEach(t=>{t.classList.remove('ses-on','coa-on');});
+  document.querySelector(`[onclick="switchPath('${model}','${p}')"]`).classList.add(p+'-on');
+}
+
+const STRAND_STYLES={
+  ses:{sci:{bg:'var(--accent-bg)',col:'var(--accent)',bdr:'var(--accent-border)'},perf:{bg:'var(--purple-bg)',col:'var(--purple)',bdr:'var(--purple-border)'},fit:{bg:'var(--teal-bg)',col:'var(--teal)',bdr:'var(--teal-border)'}},
+  coa:{elite:{bg:'var(--amber-bg)',col:'var(--amber)',bdr:'var(--amber-border)'},comm:{bg:'var(--coral-bg)',col:'var(--coral)',bdr:'var(--coral-border)'},lead:{bg:'var(--purple-bg)',col:'var(--purple)',bdr:'var(--purple-border)'}}
+};
+
+function switchStrand(prefix,strand){
+  const pathKey = prefix.replace(/^[tf]/,'').replace(/ses$/,'ses').replace(/coa$/,'coa');
+  const isSES = prefix.includes('ses');
+  const styles = isSES ? STRAND_STYLES.ses : STRAND_STYLES.coa;
+  const st = styles[strand];
+  const allSV = document.querySelectorAll('#'+prefix+'-sci,#'+prefix+'-perf,#'+prefix+'-fit,#'+prefix+'-elite,#'+prefix+'-comm,#'+prefix+'-lead');
+  allSV.forEach(v=>v.classList.remove('on'));
+  const target = document.getElementById(prefix+'-'+strand);
+  if(target) target.classList.add('on');
+  const tabBtn = document.getElementById(prefix+'-'+strand+'-t');
+  if(tabBtn){
+    const container = tabBtn.closest('.strand-tabs');
+    container.querySelectorAll('.stab').forEach(t=>{t.style.background='';t.style.color='';t.style.borderColor='';t.style.fontWeight='';});
+    tabBtn.style.background=st.bg;tabBtn.style.color=st.col;tabBtn.style.borderColor=st.bdr;tabBtn.style.fontWeight='500';
+  }
+}
+
+buildTable();
+</script>
+</body>
+</html>
